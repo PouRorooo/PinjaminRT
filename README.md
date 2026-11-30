@@ -125,6 +125,14 @@ Desain dibuat dengan **Figma** menggunakan frame **390 × 844 px** (ukuran peran
 
 > Rancangan untuk peran Pengurus masih dalam tahap pengembangan.
 
+<!-- Tambahkan screenshot di sini, contoh:
+<p align="center">
+  <img src="docs/screenshots/welcome.png" width="200" />
+  <img src="docs/screenshots/login.png" width="200" />
+  <img src="docs/screenshots/katalog.png" width="200" />
+</p>
+-->
+
 ## 🧭 Struktur Navigasi
 
 | Alur | Route / Layar | Akses | Tujuan |
@@ -145,4 +153,102 @@ Desain dibuat dengan **Figma** menggunakan frame **390 × 844 px** (ukuran peran
 | Autentikasi | Firebase Auth (2 peran) | Login warga dan pengurus, pembeda hak akses |
 | Database | Cloud Firestore | Menyimpan barang, peminjaman, dan riwayat |
 | Notifikasi | FCM + `flutter_local_notifications` | Notifikasi status dan pengingat lokal H-1 |
-| Foto | Kamera + penyimpanan | Dokumentasi
+| Foto | Kamera + penyimpanan | Dokumentasi kondisi barang |
+| Kalender | `table_calendar` | Pemilihan tanggal booking |
+| Desain UI | Figma | Prototipe tampilan sebelum coding |
+| IDE | Android Studio | Menulis kode dan menguji aplikasi |
+
+## 🗄️ Rancangan Data
+
+| Entitas | Atribut Utama | Fungsi |
+|---|---|---|
+| **Users** | `id`, `nama`, `nomor WhatsApp`, `alamat`, `rt`, `role`, `verified`, `joinedAt`, `totalLoans` | Identitas warga dan pengurus; `role` menentukan hak akses |
+| **Items** | `id`, `nama`, `kategori`, `total`, `reserved`, `kondisi`, `lokasi`, `maxPerLoan`, `deskripsi`, `art` | Inventaris RT dan batas peminjaman |
+| **Loans** | `id`, `userId`, `itemId`, `jumlah`, `tglMulai`, `tglSelesai`, `status`, `keperluan`, `catatan`, `fotoAwal`, `fotoAkhir`, `createdAt`, `updatedAt` | Transaksi peminjaman beserta riwayat status |
+| **Notifications** | `id`, `userId`, `title`, `body`, `type`, `loanId`, `read`, `createdAt` | Pengingat dan kabar status di dalam aplikasi |
+
+> Pada **versi sederhana (prototipe awal)**, skema dipersingkat: `Users (id, nama)`, `Items (id, nama, jumlah, status)`, dan `Loans (id, itemId, userId, tglMulai, tglSelesai, status, fotoAwal, fotoAkhir)`.
+
+## 📱 Interaksi Hardware
+
+### 📷 Kamera — Dokumentasi Kondisi
+Kamera dipakai dua kali dalam satu siklus pinjaman:
+
+1. **Saat pengambilan** → foto kondisi awal disimpan di `fotoAwal`
+2. **Saat pengembalian** → foto kondisi akhir disimpan di `fotoAkhir`
+
+Detail implementasi:
+- Akses kamera menggunakan package `camera` atau `image_picker`
+- Gambar dikompresi sebelum diunggah ke Firebase Storage
+- Jika izin kamera ditolak, pengguna tetap dapat memilih foto dari galeri
+- Jika tidak ada foto, pengajuan tetap diproses, namun pengurus melihat penanda bahwa dokumentasi belum lengkap
+
+### 📳 Getar (Haptic Feedback) & Berbagi
+- **Getar** sebagai konfirmasi non-visual saat pengajuan terkirim, pengurus menyetujui, dan foto berhasil disimpan
+- **Berbagi** memakai *share sheet* Android untuk mengirim ID dan rincian pinjaman ke WhatsApp; jika tidak tersedia, teks disalin ke *clipboard*
+
+## 📋 Kebutuhan Perangkat
+
+- **Platform:** Android (iOS opsional)
+- **Versi minimum:** Android 8.0 ke atas
+- **RAM:** minimum 2 GB
+- Kamera belakang untuk foto kondisi barang
+- Koneksi internet untuk sinkronisasi dan notifikasi
+- Izin notifikasi dan kamera diaktifkan
+
+## ⚠️ Batasan Versi Sederhana
+
+- Foto tersimpan di HP peminjam, sehingga pengurus belum dapat melihatnya dari perangkat lain
+- Pemilihan peran lewat tombol cocok untuk prototipe, bukan untuk keamanan penuh
+- **Pengembangan lanjutan:** penyimpanan cloud dan login berbasis peran
+
+## 🚀 Instalasi & Menjalankan
+
+> Pastikan [Flutter SDK](https://docs.flutter.dev/get-started/install) dan Android Studio sudah terpasang.
+
+```bash
+# 1. Clone repository
+git clone https://github.com/<username>/<nama-repo>.git
+cd <nama-repo>
+
+# 2. Install dependensi
+flutter pub get
+
+# 3. Hubungkan ke Firebase (jika sudah menggunakan Firebase)
+#    - Buat project di Firebase Console
+#    - Tambahkan google-services.json ke android/app/
+#    atau gunakan: flutterfire configure
+
+# 4. Jalankan aplikasi
+flutter run
+```
+
+## 🎯 Target Keberhasilan
+
+- Pengajuan pinjam selesai dalam **kurang dari 1 menit**
+- Pengembalian tepat waktu meningkat setelah menggunakan aplikasi
+
+## 🗺️ Roadmap
+
+- [x] Analisis kebutuhan & spesifikasi
+- [x] Rancangan UI/UX di Figma (layar warga)
+- [ ] Rancangan UI peran Pengurus
+- [ ] Implementasi autentikasi (Firebase Auth)
+- [ ] Katalog & kalender booking
+- [ ] Alur pengajuan & persetujuan
+- [ ] Notifikasi pengingat H-1
+- [ ] Foto kondisi (kamera) & penyimpanan cloud
+- [ ] Riwayat peminjaman
+- [ ] Pengujian & perilisan
+
+## 📄 Lisensi
+
+Proyek ini dibuat untuk keperluan akademik mata kuliah Pemrograman Bergerak.
+
+---
+
+<div align="center">
+
+Dibuat dengan ❤️ oleh **Audivo Seftutiano Freza** · 2505101081P · 7E
+
+</div>
