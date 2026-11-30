@@ -202,27 +202,6 @@ Detail implementasi:
 - Pemilihan peran lewat tombol cocok untuk prototipe, bukan untuk keamanan penuh
 - **Pengembangan lanjutan:** penyimpanan cloud dan login berbasis peran
 
-## 🚀 Instalasi & Menjalankan
-
-> Pastikan [Flutter SDK](https://docs.flutter.dev/get-started/install) dan Android Studio sudah terpasang.
-
-```bash
-# 1. Clone repository
-git clone https://github.com/<username>/<nama-repo>.git
-cd <nama-repo>
-
-# 2. Install dependensi
-flutter pub get
-
-# 3. Hubungkan ke Firebase (jika sudah menggunakan Firebase)
-#    - Buat project di Firebase Console
-#    - Tambahkan google-services.json ke android/app/
-#    atau gunakan: flutterfire configure
-
-# 4. Jalankan aplikasi
-flutter run
-```
-
 ## 🎯 Target Keberhasilan
 
 - Pengajuan pinjam selesai dalam **kurang dari 1 menit**
