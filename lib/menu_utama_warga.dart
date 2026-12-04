@@ -10,6 +10,10 @@ class HomeWargaScreen extends StatelessWidget {
   final String userAddress;
   final VoidCallback? onSeeAll;
   final VoidCallback? onOpenLoans;
+
+  /// Jumlah maksimal kartu pinjaman yang tampil di Beranda.
+  static const int _maxActiveLoans = 5;
+
   const HomeWargaScreen({
     super.key,
     this.userId = '',
@@ -360,10 +364,10 @@ class HomeWargaScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 20),
 
-                    // Pinjaman saya (ambil 1 terbaru yang aktif/menunggu)
-                    const Text(
-                      'Pinjaman saya',
-                      style: TextStyle(
+                    // Pinjaman aktif (maksimal 5 terbaru)
+                    Text(
+                      isPengelola ? 'Pinjaman aktif' : 'Pinjaman saya',
+                      style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
                       ),
@@ -384,70 +388,29 @@ class HomeWargaScreen extends StatelessWidget {
                         ),
                       )
                     else ...[
-                      Builder(
-                        builder: (_) {
-                          final loan =
-                              activeLoans.first.data() as Map<String, dynamic>;
-                          return Container(
-                            padding: const EdgeInsets.all(14),
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(14),
-                              border: Border.all(color: Colors.black12),
+                      ...activeLoans
+                          .take(_maxActiveLoans)
+                          .map(
+                            (doc) => Padding(
+                              padding: const EdgeInsets.only(bottom: 8),
+                              child: _activeLoanCard(
+                                doc.data() as Map<String, dynamic>,
+                              ),
                             ),
-                            child: Row(
-                              children: [
-                                const Icon(
-                                  Icons.inventory_2_rounded,
-                                  size: 36,
-                                  color: AppTheme.primaryGreen,
-                                ),
-                                const SizedBox(width: 12),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        '${loan['qty'] ?? 1} ${loan['itemName'] ?? '-'}',
-                                        style: const TextStyle(
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                      ),
-                                      Text(
-                                        'Kembali: ${loan['returnDate'] ?? '-'}',
-                                        style: const TextStyle(
-                                          color: Colors.black54,
-                                          fontSize: 12,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 10,
-                                    vertical: 4,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: AppTheme.primaryGreen.withValues(
-                                      alpha: 0.12,
-                                    ),
-                                    borderRadius: BorderRadius.circular(20),
-                                  ),
-                                  child: Text(
-                                    loan['status'] ?? 'Menunggu',
-                                    style: const TextStyle(
-                                      color: AppTheme.primaryGreen,
-                                      fontSize: 12,
-                                    ),
-                                  ),
-                                ),
-                              ],
+                          ),
+                      if (activeLoans.length > _maxActiveLoans)
+                        Center(
+                          child: TextButton(
+                            onPressed: onOpenLoans,
+                            child: Text(
+                              'Lihat semua (${activeLoans.length})',
+                              style: const TextStyle(
+                                color: AppTheme.primaryGreen,
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
-                          );
-                        },
-                      ),
+                          ),
+                        ),
                     ],
                     const SizedBox(height: 20),
 
@@ -513,6 +476,56 @@ class HomeWargaScreen extends StatelessWidget {
             },
           );
         },
+      ),
+    );
+  }
+
+  Widget _activeLoanCard(Map<String, dynamic> loan) {
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: Colors.black12),
+      ),
+      child: Row(
+        children: [
+          const Icon(
+            Icons.inventory_2_rounded,
+            size: 36,
+            color: AppTheme.primaryGreen,
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  '${loan['qty'] ?? 1} ${loan['itemName'] ?? '-'}',
+                  style: const TextStyle(fontWeight: FontWeight.bold),
+                ),
+                Text(
+                  'Kembali: ${loan['returnDate'] ?? '-'}',
+                  style: const TextStyle(color: Colors.black54, fontSize: 12),
+                ),
+              ],
+            ),
+          ),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+            decoration: BoxDecoration(
+              color: AppTheme.primaryGreen.withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: Text(
+              loan['status'] ?? 'Menunggu',
+              style: const TextStyle(
+                color: AppTheme.primaryGreen,
+                fontSize: 12,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
