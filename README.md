@@ -1,151 +1,107 @@
-# PinjamRT
+# 🏘️ PinjamRT
 
-Aplikasi pinjam-meminjam inventaris RT (Flutter + Firebase).
+**Aplikasi pinjam-meminjam inventaris RT.**
 
-## Fitur
+![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-Auth%20%2B%20Firestore-FFCA28?logo=firebase&logoColor=black)
+![Platform](https://img.shields.io/badge/Platform-Web%20%7C%20Android-2E7D32)
 
-- Login warga / pengelola dengan nomor WhatsApp + kata sandi (Firebase Authentication).
-- Katalog barang realtime, pencarian, filter kategori, dan foto barang.
-- Pengajuan pinjaman, persetujuan, penolakan, dan pengembalian.
-- Profil pengguna + logout.
-- Foto barang disimpan sebagai base64 di dokumen Firestore `items`
-  (dibatasi ±700 KB per foto agar tidak melewati batas 1 MB per dokumen).
+---
 
-## 1. Siapkan Firebase
+## 👤 Identitas Mahasiswa
 
-1. Buat project Firebase.
-2. Tambahkan aplikasi **Web** (dan Android jika perlu) di Project Settings.
-3. Buka **Authentication → Sign-in method → Email/Password**, lalu aktifkan.
-   Aplikasi memakai email internal, tetapi pengguna tetap login dengan nomor WA.
-4. Buka **Firestore Database**, buat database.
-5. Salin `config/firebase.example.json` menjadi `config/firebase.dev.json`,
-   lalu isi dengan data project Firebase kamu.
+| | |
+|---|---|
+| **Nama** | `Audivo Seftutiano Freza` |
+| **NIM** | `2505101081P` |
+| **Mata Kuliah** | `Pemrograman Bergerak` |
+| **Dosen Pengampu** | `Moch Yusuf Asyhari, S.Tr.Kom., M.Kom.` |
+| **Kelas** | `7E` |
 
-File `config/firebase.dev.json` **tidak boleh di-commit** (sudah masuk `.gitignore`).
+---
 
-## 2. Jalankan aplikasi
+## 📖 Tentang Aplikasi
+
+PinjamRT adalah aplikasi untuk mencatat barang inventaris RT dan mengelola
+peminjamannya. Warga bisa melihat daftar barang dan mengajukan pinjaman,
+sedangkan pengelola RT bisa menambah barang serta menyetujui atau menolak
+pengajuan.
+
+Akun tidak bisa didaftarkan sendiri. Akun dibuat oleh pengelola RT, sehingga
+hanya warga terdaftar yang bisa masuk.
+
+---
+
+## ✨ Fitur
+
+- Login dengan nomor WhatsApp dan kata sandi.
+- Melihat katalog barang beserta foto.
+- Mencari barang dan memfilter berdasarkan kategori.
+- Mengajukan pinjaman barang.
+- Pengelola dapat menyetujui atau menolak pinjaman.
+- Menandai pinjaman sebagai selesai (dikembalikan).
+- Riwayat pinjaman untuk setiap warga.
+- Profil pengguna dan logout.
+
+---
+
+## 🧰 Teknologi
+
+- **Flutter** — tampilan aplikasi.
+- **Firebase Authentication** — login pengguna.
+- **Cloud Firestore** — penyimpanan data barang dan pinjaman.
+
+---
+
+## 🚀 Cara Menjalankan
 
 ```powershell
 flutter pub get
 flutter run -d chrome --dart-define-from-file=config/firebase.dev.json
 ```
 
-Android:
+Untuk Android:
 
 ```powershell
 flutter run --dart-define-from-file=config/firebase.dev.json
 ```
 
-Jika config belum diisi, aplikasi akan menampilkan halaman petunjuk.
+> File `config/firebase.dev.json` berisi konfigurasi Firebase dan tidak
+> disertakan di GitHub. Salin dari `config/firebase.example.json` lalu isi
+> dengan data project Firebase milikmu.
 
-## 3. Membuat akun (manual, tanpa halaman daftar)
+---
 
-Akun dibuat oleh pengelola di Firebase Console supaya orang di luar RT tidak
-bisa mendaftar sendiri.
+## 👤 Membuat Akun
 
-### Normalisasi nomor WA
+Akun dibuat manual di Firebase Console:
 
-Nomor diseragamkan menjadi format `62xxxxxxxxxx`:
+1. Buka **Authentication → Users → Add user**.
+2. Email memakai format nomor WA: `628xxxxxxxxxx@pinjamrt.app`.
+3. Salin **UID** user tersebut.
+4. Buat dokumen di koleksi `users` dengan **Document ID = UID**.
+5. Isi field: `name`, `phone`, `role` (`warga` atau `pengelola`), `rt`, `rw`,
+   `desa`.
 
-| Input | Disimpan / email Auth |
-|---|---|
-| `081234567890` | `6281234567890` |
-| `+62 812-3456-7890` | `6281234567890` |
-| `81234567890` | `6281234567890` |
+Contoh: nomor `081234567890` menjadi `6281234567890@pinjamrt.app`. Di aplikasi,
+pengguna tetap mengetik nomor `081234567890`.
 
-Email internal untuk Firebase Auth:
+---
 
-```
-6281234567890@pinjamrt.app
-```
-
-### Langkah membuat akun
-
-1. **Authentication → Users → Add user**
-   - Email: `628xxxxxxxxxx@pinjamrt.app`
-   - Password: tentukan sendiri
-2. Salin **UID** user tersebut.
-3. **Firestore → koleksi `users` → Add document**
-   - Document ID: **UID** dari langkah 2
-   - Field:
-     - `name` (string)
-     - `phone` (string, format `62xxxxxxxxxx`)
-     - `role` (string: `warga` atau `pengelola`)
-     - `rt` (string)
-     - `rw` (string)
-     - `desa` (string)
-4. Jangan menyimpan field `password` di Firestore.
-
-Aplikasi akan menolak login jika role akun tidak cocok dengan pilihan
-Warga/Pengelola di halaman login.
-
-### Migrasi data lama
-
-Data lama dari versi sebelum Firebase Auth tidak otomatis terpakai:
-
-- Dokumen `users` lama harus dibuat ulang dengan **ID = UID Auth** dan tanpa
-  field `password`.
-- Dokumen `loans` lama belum punya field `userId`, sehingga tidak akan muncul
-  di halaman warga. Tambahkan `userId` berisi UID peminjam, atau hapus data uji
-  lama dan mulai dari data baru.
-
-## 4. Pasang Firestore Rules
-
-Rules ada di `firestore.rules`. Isinya:
-
-- semua pengguna harus login untuk membaca data,
-- hanya pengelola yang boleh menambah/mengubah/menghapus barang,
-- warga hanya bisa melihat dan membatalkan pinjamannya sendiri,
-- field `available` boleh diubah warga saat meminjam/mengembalikan.
-
-Cara pasang:
-
-**Opsi A — Firebase Console**
-
-Salin isi `firestore.rules` ke **Firestore → Rules**, lalu Publish.
-
-**Opsi B — Firebase CLI**
+## 📦 Membuat APK
 
 ```powershell
-npm install -g firebase-tools
-firebase login
-firebase deploy --only firestore:rules --project pinjam-rt
+flutter build apk --release --dart-define-from-file=config/firebase.dev.json
 ```
 
-## 5. APK publik dan isolasi data di GitHub
+Hasilnya:
 
-Config Firebase **tidak disimpan di repo**. Setiap orang yang clone harus
-memakai project Firebase sendiri, sehingga data mereka tidak bertabrakan
-dengan data desa kamu.
-
-- Project asli (data desa): `config/firebase.dev.json`
-- Project demo (data contoh untuk tugas/APK publik): `config/firebase.demo.json`
-- Contoh config: `config/firebase.example.json`
-
-### Membuat project demo
-
-1. Buat project Firebase kedua, misalnya `pinjam-rt-demo`.
-2. Aktifkan Authentication (Email/Password), Firestore, dan pasang rules yang
-   sama.
-3. Buat beberapa akun + data contoh.
-4. Salin config project demo ke `config/firebase.demo.json`.
-
-Build APK dengan project demo:
-
-```powershell
-flutter build apk --release --dart-define-from-file=config/firebase.demo.json
+```text
+build/app/outputs/flutter-apk/app-release.apk
 ```
 
-Jika memakai GitHub Actions, simpan isi config di **Repository Secrets**,
-lalu generate `config/firebase.demo.json` saat workflow berjalan. Fork orang
-lain tidak akan mewarisi secrets kamu.
+---
 
-## Catatan keamanan
-
-- Jangan pernah meng-commit `config/firebase.*.json` berisi project asli.
-- API key Firebase memang terlihat di APK; keamanan berasal dari
-  **Firebase Auth + Firestore Rules**, bukan dari menyembunyikan API key.
-- Untuk skala besar, pindahkan foto dari base64 ke Firebase Storage,
-  Cloudinary, atau Supabase Storage.
-- Warga saat ini boleh mengubah field `available` barang. Untuk keamanan
-  lebih ketat, pindahkan logika stok ke Cloud Function/transaksi server.
+<p align="center">
+  Tugas kuliah · <strong>PinjamRT</strong> 🏘️
+</p>
