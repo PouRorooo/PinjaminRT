@@ -38,6 +38,7 @@ hanya warga terdaftar yang bisa masuk.
 - Melihat katalog barang beserta foto.
 - Mencari barang dan memfilter berdasarkan kategori.
 - Mengajukan pinjaman barang.
+- Notifikasi pengajuan baru: badge di aplikasi dan notifikasi HP Android.
 - Pengelola dapat menyetujui atau menolak pinjaman.
 - Menandai pinjaman sebagai selesai (dikembalikan).
 - Riwayat pinjaman untuk setiap warga.
