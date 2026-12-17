@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PinjamRT — Portofolio Aplikasi Inventaris RT</title>
+<meta name="claude:search" content="Halaman portofolio proyek PinjamRT, aplikasi Flutter dan Firebase untuk mencatat inventaris RT dan mengelola peminjaman barang oleh warga. Berisi ringkasan, fitur, alur peminjaman, teknologi, dan cara menjalankan proyek. Tampilan modern dengan nuansa hijau, mirip landing page proyek GitHub.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f6faf7;--surface:#fff;--text:#14261c;--muted:#52665a;--line:#dbe8df;--accent:#0f9d58;--accent-2:#0b6e3f;--soft:#e4f5ea;--code:#10231a;--codetext:#d5f5e1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1511;--surface:#15211a;--text:#e6f2ea;--muted:#9bb2a3;--line:#243529;--accent:#3ddc84;--accent-2:#8af0b4;--soft:#173023;--code:#08100c;--codetext:#c9f2d8}}
+:root[data-theme="dark"]{--bg:#0d1511;--surface:#15211a;--text:#e6f2ea;--muted:#9bb2a3;--line:#243529;--accent:#3ddc84;--accent-2:#8af0b4;--soft:#173023;--code:#08100c;--codetext:#c9f2d8}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.65}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+a{color:var(--accent-2)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+nav b{font-size:18px}
+nav a.btn{padding:8px 16px;font-size:14px}
+.btn{display:inline-block;background:var(--accent);color:#04210f;font-weight:600;text-decoration:none;padding:12px 22px;border-radius:999px}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.hero{padding:56px 0 48px;text-align:center}
+.badge{display:inline-block;background:var(--soft);color:var(--accent-2);padding:5px 14px;border-radius:999px;font-size:13px;font-weight:600}
+h1{font-size:clamp(2.4rem,7vw,4rem);line-height:1.1;margin:18px 0 12px;letter-spacing:-.02em}
+h1 span{color:var(--accent)}
+.lead{max-width:560px;margin:0 auto 26px;color:var(--muted);font-size:1.1rem}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.chip{border:1px solid var(--line);background:var(--surface);padding:5px 14px;border-radius:999px;font-size:13px;color:var(--muted)}
+section{padding:44px 0}
+h2{font-size:1.7rem;margin:0 0 8px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card .ic{width:42px;height:42px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:20px;margin-bottom:12px}
+.card h3{margin:0 0 4px;font-size:1.02rem}
+.card p{margin:0;color:var(--muted);font-size:.93rem}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;counter-reset:s}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 20px;position:relative}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--accent);color:#04210f;font-weight:700;margin-bottom:12px}
+.step h3{margin:0 0 4px;font-size:1rem}
+.step p{margin:0;color:var(--muted);font-size:.92rem}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.role{border-radius:16px;padding:22px;border:1px solid var(--line);background:var(--surface)}
+.role.alt{background:var(--soft)}
+.role h3{margin:0 0 8px}
+.role ul{margin:0;padding-left:20px;color:var(--muted)}
+.tech{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.tech .card{display:flex;gap:14px;align-items:flex-start}
+.tech .card .ic{margin:0;flex:none}
+.codewrap{overflow-x:auto;border-radius:14px;background:var(--code);margin:0 0 14px}
+pre{margin:0;padding:16px 18px;color:var(--codetext);font:13.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.note{color:var(--muted);font-size:.92rem}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.info div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.info small{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.info b{font-size:.98rem}
+footer{border-top:1px solid var(--line);padding:28px 0 36px;text-align:center;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><b>🏘️ PinjamRT</b><a class="btn" href="https://github.com/PouRorooo/PinjaminRT" target="_blank" rel="noopener">Lihat di GitHub</a></nav>
+
+  <header class="hero">
+    <span class="badge">Proyek Pemrograman Bergerak</span>
+    <h1>Pinjam barang RT,<br><span>tanpa ribet.</span></h1>
+    <p class="lead">PinjamRT adalah aplikasi untuk mencatat inventaris RT dan mengelola peminjamannya. Warga mengajukan, pengelola menyetujui, semua tercatat rapi.</p>
+    <div class="cta">
+      <a class="btn" href="https://github.com/PouRorooo/PinjaminRT" target="_blank" rel="noopener">Buka Repositori</a>
+      <a class="btn ghost" href="#fitur">Lihat Fitur</a>
+    </div>
+    <div class="chips"><span class="chip">Flutter</span><span class="chip">Firebase Auth</span><span class="chip">Cloud Firestore</span><span class="chip">Web &amp; Android</span></div>
+  </header>
+
+  <section id="tentang">
+    <h2>Tentang proyek</h2>
+    <p class="sub">Masalah sehari-hari yang diselesaikan dengan aplikasi sederhana.</p>
+    <div class="grid">
+      <div class="card"><div class="ic">📋</div><h3>Inventaris tercatat</h3><p>Tenda, kursi, dan perlengkapan RT lainnya terdata lengkap beserta foto dan kategorinya.</p></div>
+      <div class="card"><div class="ic">🔒</div><h3>Akses terkontrol</h3><p>Akun dibuat oleh pengelola RT, sehingga hanya warga terdaftar yang bisa masuk.</p></div>
+      <div class="card"><div class="ic">🔔</div><h3>Selalu terpantau</h3><p>Pengajuan baru langsung muncul sebagai badge di aplikasi dan notifikasi di HP Android.</p></div>
+    </div>
+  </section>
+
+  <section id="fitur">
+    <h2>Fitur utama</h2>
+    <p class="sub">Semua yang dibutuhkan warga dan pengelola dalam satu aplikasi.</p>
+    <div class="grid">
+      <div class="card"><div class="ic">📱</div><h3>Login nomor WhatsApp</h3><p>Masuk dengan nomor WhatsApp dan kata sandi.</p></div>
+      <div class="card"><div class="ic">🖼️</div><h3>Katalog barang</h3><p>Lihat daftar barang lengkap dengan foto.</p></div>
+      <div class="card"><div class="ic">🔍</div><h3>Cari &amp; filter</h3><p>Temukan barang lewat pencarian dan filter kategori.</p></div>
+      <div class="card"><div class="ic">✍️</div><h3>Ajukan pinjaman</h3><p>Warga mengajukan peminjaman langsung dari aplikasi.</p></div>
+      <div class="card"><div class="ic">✅</div><h3>Setujui atau tolak</h3><p>Pengelola memproses setiap pengajuan yang masuk.</p></div>
+      <div class="card"><div class="ic">🕘</div><h3>Riwayat &amp; profil</h3><p>Riwayat pinjaman tiap warga, plus profil dan logout.</p></div>
+    </div>
+  </section>
+
+  <section id="alur">
+    <h2>Alur peminjaman</h2>
+    <p class="sub">Empat langkah dari memilih barang sampai dikembalikan.</p>
+    <div class="steps">
+      <div class="step"><h3>Pilih barang</h3><p>Warga menelusuri katalog dan memilih barang yang dibutuhkan.</p></div>
+      <div class="step"><h3>Ajukan</h3><p>Pengajuan dikirim dan pengelola mendapat notifikasi.</p></div>
+      <div class="step"><h3>Diproses</h3><p>Pengelola menyetujui atau menolak pengajuan.</p></div>
+      <div class="step"><h3>Selesai</h3><p>Barang dikembalikan dan pinjaman ditandai selesai.</p></div>
+    </div>
+  </section>
+
+  <section id="peran">
+    <h2>Dua peran pengguna</h2>
+    <p class="sub">Hak akses dibedakan lewat field <code>role</code> pada data pengguna.</p>
+    <div class="roles">
+      <div class="role"><h3>👨‍👩‍👧 Warga</h3><ul><li>Melihat dan mencari barang</li><li>Mengajukan pinjaman</li><li>Melihat riwayat pinjaman sendiri</li></ul></div>
+      <div class="role alt"><h3>🛠️ Pengelola RT</h3><ul><li>Menambah barang inventaris</li><li>Menyetujui atau menolak pengajuan</li><li>Menandai pinjaman selesai</li><li>Membuat akun warga</li></ul></div>
+    </div>
+  </section>
+
+  <section id="teknologi">
+    <h2>Teknologi</h2>
+    <p class="sub">Satu basis kode untuk web dan Android.</p>
+    <div class="tech">
+      <div class="card"><div class="ic">💙</div><div><h3>Flutter</h3><p>Membangun tampilan aplikasi lintas platform.</p></div></div>
+      <div class="card"><div class="ic">🔑</div><div><h3>Firebase Authentication</h3><p>Mengelola login pengguna.</p></div></div>
+      <div class="card"><div class="ic">🗄️</div><div><h3>Cloud Firestore</h3><p>Menyimpan data barang dan pinjaman.</p></div></div>
+    </div>
+  </section>
+
+  <section id="jalankan">
+    <h2>Cara menjalankan</h2>
+    <p class="sub">Salin berkas konfigurasi Firebase dulu, lalu jalankan.</p>
+    <div class="codewrap"><pre>flutter pub get
+flutter run -d chrome --dart-define-from-file=config/firebase.dev.json</pre></div>
+    <p class="note">Berkas <code>config/firebase.dev.json</code> tidak disertakan di GitHub. Salin dari <code>config/firebase.example.json</code> lalu isi dengan data project Firebase milikmu. Untuk membuat APK:</p>
+    <div class="codewrap"><pre>flutter build apk --release --dart-define-from-file=config/firebase.dev.json</pre></div>
+  </section>
+
+  <section id="pembuat">
+    <h2>Dibuat oleh</h2>
+    <p class="sub">Proyek kuliah Pemrograman Bergerak.</p>
+    <div class="info">
+      <div><small>Nama</small><b>Audivo Seftutiano Freza</b></div>
+      <div><small>Mata kuliah</small><b>Pemrograman Bergerak</b></div>
+      <div><small>Kelas</small><b>7E</b></div>
+      <div><small>GitHub</small><b><a href="https://github.com/PouRorooo" target="_blank" rel="noopener">@PouRorooo</a></b></div>
+    </div>
+  </section>
+
+  <footer>Tugas kuliah · PinjamRT 🏘️ · <a href="https://github.com/PouRorooo/PinjaminRT" target="_blank" rel="noopener">Kode sumber</a></footer>
+</div>
+</body>
+</html>
