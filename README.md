@@ -1,72 +1,99 @@
 <div align="center">
 
-# 🏘️ PinjamRT
+<img src="docs/images/logo.png" alt="Logo PinjamRT" width="120">
 
-### Pinjam barang RT, tanpa ribet.
+# PinjamRT
 
-Aplikasi pinjam-meminjam inventaris RT. Warga mengajukan, pengelola menyetujui, semuanya tercatat rapi.
+**Pinjam barang RT, tanpa ribet.**
 
-<br>
+Aplikasi pinjam-meminjam inventaris warga: warga mengajukan, pengelola menyetujui, semuanya tercatat rapi.
 
-![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?style=for-the-badge&logo=flutter&logoColor=white)
+![Flutter](https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white)
 ![Dart](https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&logo=dart&logoColor=white)
 ![Firebase](https://img.shields.io/badge/Firebase-Auth_+_Firestore-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)
-![Platform](https://img.shields.io/badge/Platform-Web_|_Android-2E7D32?style=for-the-badge)
+![Platform](https://img.shields.io/badge/Platform-Web_|_Android-2E6B4E?style=for-the-badge)
+
+[Tentang](#-tentang) · [Fitur](#-fitur) · [Alur](#-alur-peminjaman) · [Teknologi](#-teknologi) · [Cara Menjalankan](#-cara-menjalankan) · [Membuat Akun](#-membuat-akun) · [APK](#-membuat-apk)
 
 <br>
 
-[Fitur](#-fitur) · [Alur](#-alur-peminjaman) · [Teknologi](#-teknologi) · [Cara Menjalankan](#-cara-menjalankan) · [Membuat Akun](#-membuat-akun) · [Membuat APK](#-membuat-apk)
+<img src="docs/images/banner.png" alt="PinjamRT: aplikasi pinjam-meminjam inventaris warga RT" width="100%">
 
 </div>
 
 ---
 
-## 📖 Tentang Aplikasi
+## 📖 Tentang
 
-**PinjamRT** adalah aplikasi untuk mencatat barang inventaris RT dan mengelola peminjamannya.
+Kursi untuk hajatan, meja untuk rapat, karpet untuk pengajian. Barang milik RT sering dipinjam, tetapi catatannya mudah tercecer.
 
-- 👨‍👩‍👧 **Warga** bisa melihat daftar barang dan mengajukan pinjaman.
-- 🛠️ **Pengelola RT** bisa menambah barang serta menyetujui atau menolak pengajuan.
-- 🔒 **Akses terkontrol:** akun tidak bisa didaftarkan sendiri. Akun dibuat oleh pengelola RT, sehingga hanya warga terdaftar yang bisa masuk.
+**PinjamRT** mengumpulkan semuanya di satu aplikasi: apa saja barang yang ada, berapa unit yang tersedia, siapa yang meminjam, dan kapan harus kembali.
+
+> [!NOTE]
+> Akun tidak bisa didaftarkan sendiri. Akun dibuat oleh pengelola RT, sehingga hanya warga terdaftar yang bisa masuk.
 
 ---
 
 ## ✨ Fitur
 
-| | Fitur | Keterangan |
-|---|---|---|
-| 📱 | **Login WhatsApp** | Masuk dengan nomor WhatsApp dan kata sandi |
-| 🖼️ | **Katalog barang** | Daftar barang lengkap dengan foto |
-| 🔍 | **Cari & filter** | Cari barang dan filter berdasarkan kategori |
-| ✍️ | **Ajukan pinjaman** | Warga mengajukan peminjaman langsung dari aplikasi |
-| 🔔 | **Notifikasi** | Badge di aplikasi dan notifikasi HP Android untuk pengajuan baru |
-| ✅ | **Setujui / tolak** | Pengelola memproses setiap pengajuan |
-| 📦 | **Pengembalian** | Tandai pinjaman selesai saat barang dikembalikan |
-| 🕘 | **Riwayat** | Riwayat pinjaman untuk setiap warga |
-| 👤 | **Profil** | Profil pengguna dan logout |
+<table>
+<tr>
+<th width="50%">👨‍👩‍👧 Untuk Warga</th>
+<th width="50%">🔑 Untuk Pengelola RT</th>
+</tr>
+<tr>
+<td valign="top">
+
+- Melihat katalog barang dan stoknya
+- Mencari dan memfilter barang per kategori
+- Mengajukan pinjaman lengkap dengan jumlah, keperluan, dan tanggal
+- Membatalkan pengajuan yang masih menunggu
+- Melihat riwayat dan status pinjaman sendiri
+
+</td>
+<td valign="top">
+
+- Menambah, mengubah, dan menghapus barang
+- Mengunggah foto barang dari galeri
+- Menyetujui atau menolak pengajuan
+- Menandai barang sudah dikembalikan
+- Melihat dan mencari seluruh riwayat pinjaman
+
+</td>
+</tr>
+</table>
+
+**Yang membuatnya praktis:**
+
+- 📱 **Masuk pakai nomor WhatsApp** dan kata sandi, dengan opsi *Ingat saya*.
+- 📊 **Stok otomatis.** Unit langsung berkurang saat diajukan, lalu kembali jika ditolak, dibatalkan, atau selesai.
+- ⚡ **Data realtime.** Katalog dan daftar pinjaman diperbarui tanpa perlu muat ulang.
+- 🔔 **Notifikasi pengajuan baru** untuk pengelola: badge di aplikasi, serta notifikasi HP di Android selama aplikasi berjalan.
 
 ---
 
 ## 🔄 Alur Peminjaman
 
 ```mermaid
-flowchart LR
-    A([👨‍👩‍👧 Warga<br>pilih barang]) --> B[✍️ Ajukan<br>pinjaman]
-    B --> C[🔔 Pengelola<br>dapat notifikasi]
-    C --> D{🛠️ Keputusan<br>pengelola}
-    D -- Setuju --> E[📦 Barang<br>dipinjam]
-    D -- Tolak --> F([❌ Ditolak])
-    E --> G([✅ Dikembalikan<br>& selesai])
+stateDiagram-v2
+    direction LR
+    [*] --> Menunggu : Warga mengajukan
+    Menunggu --> Aktif : Disetujui
+    Menunggu --> Ditolak : Ditolak
+    Menunggu --> Dibatalkan : Dibatalkan warga
+    Aktif --> Selesai : Dikembalikan
+    Ditolak --> [*]
+    Dibatalkan --> [*]
+    Selesai --> [*]
 ```
 
----
-
-## 👥 Peran Pengguna
-
-| Peran | Yang bisa dilakukan |
-|---|---|
-| 👨‍👩‍👧 **Warga** | Melihat dan mencari barang, mengajukan pinjaman, melihat riwayat pinjaman sendiri |
-| 🛠️ **Pengelola** | Menambah barang inventaris, menyetujui atau menolak pengajuan, menandai pinjaman selesai, membuat akun warga |
+| Status | Artinya | Stok |
+|---|---|---|
+| 🟠 **Menunggu** | Pengajuan belum diproses pengelola | Sudah dikurangi |
+| 🟢 **Aktif** | Disetujui, barang sedang dipinjam | Tetap berkurang |
+| 🔵 **Selesai** | Barang sudah dikembalikan | Dikembalikan |
+| 🔴 **Ditolak** | Pengajuan ditolak pengelola | Dikembalikan |
+| ⚪ **Dibatalkan** | Dibatalkan oleh warga | Dikembalikan |
 
 ---
 
@@ -74,66 +101,126 @@ flowchart LR
 
 | Teknologi | Fungsi |
 |---|---|
-| 💙 **Flutter** | Tampilan aplikasi untuk web dan Android |
-| 🔑 **Firebase Authentication** | Login pengguna |
-| 🗄️ **Cloud Firestore** | Penyimpanan data barang dan pinjaman |
+| **Flutter & Dart** | Antarmuka aplikasi untuk web dan Android |
+| **Firebase Authentication** | Login pengguna |
+| **Cloud Firestore** | Data pengguna, barang (termasuk foto), dan pinjaman |
+| **flutter_local_notifications** | Notifikasi di Android |
+| **image_picker** | Memilih foto barang dari galeri |
+| **shared_preferences** | Menyimpan nomor untuk fitur *Ingat saya* |
 
----
+<details>
+<summary><b>📁 Struktur proyek</b></summary>
 
-## 🗂️ Struktur Proyek
+<br>
 
 ```text
 PinjaminRT/
-├── lib/                 # Kode utama aplikasi (Dart)
-├── android/             # Konfigurasi platform Android
-├── ios/                 # Konfigurasi platform iOS
-├── web/                 # Konfigurasi platform web
-├── config/              # Konfigurasi Firebase
-├── test/                # Pengujian
-├── firebase.json        # Pengaturan Firebase
-├── firestore.rules      # Aturan keamanan Firestore
-└── pubspec.yaml         # Dependensi proyek
+├── lib/
+│   ├── main.dart                       # Titik awal & inisialisasi Firebase
+│   ├── auth_gate.dart                  # Menentukan halaman sesuai status login
+│   ├── welcome_menu.dart               # Halaman sambutan
+│   ├── login_menu.dart                 # Halaman masuk
+│   ├── main_shell.dart                 # Navigasi bawah
+│   ├── menu_utama_warga.dart           # Beranda
+│   ├── menu_katalog.dart               # Katalog & kelola barang
+│   ├── menu_pinjaman.dart              # Riwayat pinjaman
+│   ├── detail_pinjaman.dart            # Detail & aksi pinjaman
+│   ├── menu_profil.dart                # Profil & keluar akun
+│   ├── loan_notification_service.dart  # Notifikasi Android
+│   └── app_theme.dart                  # Warna & tema
+├── config/firebase.example.json        # Contoh konfigurasi Firebase
+├── firestore.rules                     # Aturan keamanan Firestore
+└── pubspec.yaml                        # Dependensi
 ```
+
+</details>
+
+<details>
+<summary><b>🗄️ Struktur data Firestore</b></summary>
+
+<br>
+
+| Koleksi | Field |
+|---|---|
+| `users/{uid}` | `name`, `phone`, `role`, `rt`, `rw`, `desa` |
+| `items/{itemId}` | `name`, `category`, `available`, `total`, `imageBase64` |
+| `loans/{loanId}` | `itemId`, `itemName`, `userId`, `borrowerName`, `qty`, `note`, `borrowDate`, `returnDate`, `status`, `createdAt` |
+
+Kategori barang: **Kursi**, **Meja**, dan **Perlengkapan**.
+
+</details>
 
 ---
 
 ## 🚀 Cara Menjalankan
 
+### Prasyarat
+
+- Flutter SDK (Dart 3.14 atau lebih baru)
+- Project Firebase milik sendiri
+- [Firebase CLI](https://firebase.google.com/docs/cli)
+
+### 1. Clone repository
+
 ```bash
+git clone https://github.com/PouRorooo/PinjaminRT.git
+cd PinjaminRT
 flutter pub get
-flutter run -d chrome --dart-define-from-file=config/firebase.dev.json
 ```
 
-Untuk Android:
+### 2. Siapkan Firebase
+
+1. Buat project di [Firebase Console](https://console.firebase.google.com).
+2. Aktifkan **Authentication → Sign-in method → Email/Password**.
+3. Buat database **Cloud Firestore**.
+4. Salin file contoh konfigurasi, lalu isi dengan data project kamu.
 
 ```bash
+cp config/firebase.example.json config/firebase.dev.json
+```
+
+5. Pasang aturan keamanan:
+
+```bash
+firebase login
+firebase deploy --only firestore:rules --project ID_PROJECT_KAMU
+```
+
+### 3. Jalankan aplikasi
+
+```bash
+# Web
+flutter run -d chrome --dart-define-from-file=config/firebase.dev.json
+
+# Android
 flutter run --dart-define-from-file=config/firebase.dev.json
 ```
 
-> [!NOTE]
-> File `config/firebase.dev.json` berisi konfigurasi Firebase dan tidak disertakan di GitHub. Salin dari `config/firebase.example.json` lalu isi dengan data project Firebase milikmu.
+> [!IMPORTANT]
+> `config/firebase.dev.json` sengaja tidak disertakan di GitHub. Jangan commit file konfigurasi asli.
 
 ---
 
 ## 👤 Membuat Akun
 
-Akun dibuat manual di Firebase Console:
+Akun dibuat manual melalui Firebase Console:
 
 1. Buka **Authentication → Users → Add user**.
-2. Email memakai format nomor WA: `628xxxxxxxxxx@pinjamrt.app`.
-3. Salin **UID** user tersebut.
-4. Buat dokumen di koleksi `users` dengan **Document ID = UID**.
-5. Isi field: `name`, `phone`, `role` (`warga` atau `pengelola`), `rt`, `rw`, `desa`.
+2. Isi email dengan format `628xxxxxxxxxx@pinjamrt.app`, lalu tentukan kata sandi.
+3. Salin **UID** pengguna tersebut.
+4. Di Firestore, buat dokumen pada koleksi `users` dengan **Document ID = UID**.
+5. Isi field berikut:
 
-<details>
-<summary><b>💡 Contoh format nomor</b></summary>
+| Field | Contoh |
+|---|---|
+| `name` | `Budi Santoso` |
+| `phone` | `6281234567890` |
+| `role` | `warga` atau `pengelola` |
+| `rt` | `22` |
+| `rw` | `05` |
+| `desa` | `Sukamaju` |
 
-<br>
-
-Nomor `081234567890` menjadi `6281234567890@pinjamrt.app`.
-Di aplikasi, pengguna tetap mengetik nomor `081234567890`.
-
-</details>
+Saat masuk, pengguna cukup mengetik `081234567890` dan memilih peran yang sesuai dengan akunnya.
 
 ---
 
@@ -143,11 +230,7 @@ Di aplikasi, pengguna tetap mengetik nomor `081234567890`.
 flutter build apk --release --dart-define-from-file=config/firebase.dev.json
 ```
 
-Hasilnya ada di:
-
-```text
-build/app/outputs/flutter-apk/app-release.apk
-```
+Hasilnya ada di `build/app/outputs/flutter-apk/app-release.apk`.
 
 ---
 
@@ -157,15 +240,15 @@ build/app/outputs/flutter-apk/app-release.apk
 |---|---|
 | **Nama** | Audivo Seftutiano Freza |
 | **NIM** | 2505101081P |
+| **Kelas** | 7E |
 | **Mata Kuliah** | Pemrograman Bergerak |
 | **Dosen Pengampu** | Moch Yusuf Asyhari, S.Tr.Kom., M.Kom. |
-| **Kelas** | 7E |
 
 ---
 
 <div align="center">
 
-Tugas kuliah · **PinjamRT** 🏘️
+**PinjamRT** · Dari warga, untuk warga 🏘️
 
 [⭐ Beri bintang jika proyek ini bermanfaat](https://github.com/PouRorooo/PinjaminRT)
 
