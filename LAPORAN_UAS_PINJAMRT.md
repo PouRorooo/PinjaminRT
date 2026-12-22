@@ -48,7 +48,7 @@ berbagai tantangan di bidang teknologi informasi dan komunikasi.
 Aplikasi **PinjamRT** dikembangkan menggunakan **Flutter (Dart)** dan
 **Firebase** untuk mengelola peminjaman inventaris barang di lingkungan RT.
 Kode sumber tersedia di https://github.com/PouRorooo/PinjaminRT dan berkas
-APK release (51,8 MB) dilampirkan pada pengumpulan eLMA.
+APK release (52,2 MB) dilampirkan pada pengumpulan eLMA.
 
 Laporan ini terdiri atas dua bagian sesuai rubrik: **Jawaban Soal 1** berisi
 pengembangan aplikasi bergerak, dan **Jawaban Soal 2** berisi dokumen
@@ -198,7 +198,7 @@ flutter build apk --release --dart-define-from-file=config/firebase.dev.json
 ### 1.10 Tautan dan Berkas
 
 - **Kode sumber:** https://github.com/PouRorooo/PinjaminRT
-- **APK release:** `app-release.apk` (51,8 MB), dilampirkan pada eLMA
+- **APK release:** `app-release.apk` (52,2 MB), dilampirkan pada eLMA
   (tidak di-commit ke GitHub karena berkas `.apk` di-ignore)
 - **Konfigurasi Firebase:** `config/firebase.dev.json` (tidak di-commit)
 
