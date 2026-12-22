@@ -166,14 +166,15 @@ class _LoginScreenState extends State<LoginScreen> {
                     icon: const Icon(Icons.arrow_back),
                     onPressed: () => Navigator.pop(context),
                   ),
-                  const Row(
+                  Row(
                     children: [
-                      Icon(
-                        Icons.home_work_rounded,
-                        color: AppTheme.primaryGreen,
+                      Image.asset(
+                        'assets/images/logo.png',
+                        width: 28,
+                        height: 28,
                       ),
-                      SizedBox(width: 6),
-                      Text(
+                      const SizedBox(width: 6),
+                      const Text(
                         'PinjamRT',
                         style: TextStyle(fontWeight: FontWeight.bold),
                       ),

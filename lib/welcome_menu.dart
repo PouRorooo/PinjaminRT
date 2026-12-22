@@ -16,11 +16,11 @@ class WelcomeScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               // 1. Logo & Nama Aplikasi
-              const Row(
+              Row(
                 children: [
-                  Icon(Icons.home_work_rounded, color: AppTheme.primaryGreen),
-                  SizedBox(width: 8),
-                  Text(
+                  Image.asset('assets/images/logo.png', width: 32, height: 32),
+                  const SizedBox(width: 8),
+                  const Text(
                     'PinjamRT',
                     style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
@@ -28,17 +28,20 @@ class WelcomeScreen extends StatelessWidget {
               ),
               const Spacer(),
 
-              // 2. Placeholder Ilustrasi (nanti bisa diganti gambar asset)
+              // 2. Ilustrasi logo aplikasi
               Container(
                 height: 220,
                 decoration: BoxDecoration(
                   color: AppTheme.primaryGreen.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(20),
                 ),
-                child: const Icon(
-                  Icons.groups_rounded,
-                  size: 96,
-                  color: AppTheme.primaryGreen,
+                child: Center(
+                  child: Image.asset(
+                    'assets/images/logo.png',
+                    width: 150,
+                    height: 150,
+                    fit: BoxFit.contain,
+                  ),
                 ),
               ),
               const SizedBox(height: 16),
